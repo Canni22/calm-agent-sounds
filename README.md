@@ -1,3 +1,5 @@
+<a href="https://canni22.github.io/calm-agent-sounds/"><img src=".github/social-preview.png" alt="Calm Agent Sounds: quiet notification sounds for coding agents, by Canni at Code Labor"></a>
+
 # Calm Agent Sounds
 
 Quiet notification sounds for Claude Code, Codex and other coding agents.
