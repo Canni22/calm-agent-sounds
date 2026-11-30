@@ -1,0 +1,134 @@
+{
+  "cesp_version": "1.0",
+  "name": "calm-glass",
+  "display_name": "Calm Glass",
+  "version": "1.0.0",
+  "description": "Quiet, airy notification sounds for long coding sessions: glass, celesta and bell. Original, synthesized in code.",
+  "author": {
+    "name": "Canni",
+    "github": "Canni22"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/Canni22/calm-agent-sounds",
+  "tags": [
+    "calm",
+    "minimal",
+    "instrumental",
+    "original",
+    "glass"
+  ],
+  "categories": {
+    "session.start": {
+      "sounds": [
+        {
+          "file": "sounds/session-start-1.wav",
+          "label": "Four rising notes",
+          "sha256": "7daa476dc0afca033535a53d01179fa21db702bf171a502dac31761ca0978ea7"
+        },
+        {
+          "file": "sounds/session-start-2.wav",
+          "label": "Four rising chimes",
+          "sha256": "3411e5d57d54f494c65501a7cb97bbdca6c19437e5dd6d3ef9cc6fad07654c7f"
+        }
+      ]
+    },
+    "task.acknowledge": {
+      "sounds": [
+        {
+          "file": "sounds/task-acknowledge-1.wav",
+          "label": "One short chime",
+          "sha256": "baf3f186a5f2b4fcfc575f7724ae13d1a271d25906fb8985eab17cf015b61eae"
+        },
+        {
+          "file": "sounds/task-acknowledge-2.wav",
+          "label": "One short note",
+          "sha256": "40e9a5fa98511fe74809f478d1a88d605717464f754c89cc5d6b7e7914d9fd42"
+        }
+      ]
+    },
+    "task.complete": {
+      "sounds": [
+        {
+          "file": "sounds/task-complete-1.wav",
+          "label": "Three rising chimes over a low note",
+          "sha256": "f013300d444f6b84be6e82da210f249a16b28014110963e2a1fc2ce8528091ac"
+        },
+        {
+          "file": "sounds/task-complete-2.wav",
+          "label": "Three rising notes and a sparkle",
+          "sha256": "2f0fe87d17bd8257a9e4b28d49d3f24cd4099c13c6f227cd316613ca95f248c6"
+        }
+      ]
+    },
+    "task.error": {
+      "sounds": [
+        {
+          "file": "sounds/task-error-1.wav",
+          "label": "Two low falling notes",
+          "sha256": "bf573f1342f797c998b1acddb5f5027fc5fe0de4dc8c42f5aacfa651d0b38ca9"
+        },
+        {
+          "file": "sounds/task-error-2.wav",
+          "label": "A falling, unresolved pair",
+          "sha256": "7cd7da6b8d068420cb5090e06c960a5a63dbade79702eff95a87092c7c0087a3"
+        }
+      ]
+    },
+    "input.required": {
+      "sounds": [
+        {
+          "file": "sounds/input-required-1.wav",
+          "label": "Two calls of two notes",
+          "sha256": "7c44ae19e2fd943158d761719850a3a5986e016cb54f62de53b0e26ec90c3e4d"
+        },
+        {
+          "file": "sounds/input-required-2.wav",
+          "label": "A call that rises like a question",
+          "sha256": "4064a73a23c425ba2830b9863b030c1d761fea6da185cc51f359ec59e25d3846"
+        }
+      ]
+    },
+    "resource.limit": {
+      "sounds": [
+        {
+          "file": "sounds/resource-limit-1.wav",
+          "label": "The same low note twice",
+          "sha256": "bbb867923e1ab399c1379115d59ada0a9a07d850c2ad034ee1d39427ac2350fb"
+        },
+        {
+          "file": "sounds/resource-limit-2.wav",
+          "label": "A deep note twice",
+          "sha256": "133fee25f2645732c5a7fb7c2dc6a280a218e717dbf236c0f571682447d1d565"
+        }
+      ]
+    },
+    "session.end": {
+      "sounds": [
+        {
+          "file": "sounds/session-end-1.wav",
+          "label": "Four falling notes",
+          "sha256": "04d597a2a721516f35111b31057ead137b04d1d505350c1e691edb2b84e9b689"
+        },
+        {
+          "file": "sounds/session-end-2.wav",
+          "label": "Three falling chimes",
+          "sha256": "c916dba0157e526481ce0701720f56ea5605bbecda967f4eb654ca154652bd8c"
+        }
+      ]
+    },
+    "task.progress": {
+      "sounds": [
+        {
+          "file": "sounds/task-progress-1.wav",
+          "label": "A soft double tick",
+          "sha256": "c5f9faa2d91cd0fe7d38cc9f96e3d388a2066fc3174c59cc2b53ac1d26e2ab87"
+        },
+        {
+          "file": "sounds/task-progress-2.wav",
+          "label": "A soft single note",
+          "sha256": "33f79908bd862473c7108f415eb802374b053eb2b480a6742346257bef15f5a8"
+        }
+      ]
+    }
+  }
+}

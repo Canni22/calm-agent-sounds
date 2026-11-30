@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+_site/
+*.tgz
+
+# Environment files (only the template is versioned)
+.env
+.env.*
+!.env.example
+
+# Keys and signing files
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# Credentials
+credentials.json
+service-account*.json
+secrets.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

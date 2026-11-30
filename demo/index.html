@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calm Agent Sounds: quiet notification sounds for coding agents</title>
+  <meta name="description" content="Know when Claude Code, Codex or your coding agent is done or needs you, without being startled. Two original sound packs, CC BY 4.0, compatible with peon-ping.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%234338ca%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.5%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2710%27 fill=%27none%27 stroke=%27white%27 stroke-opacity=%27.5%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="brand"><a href="./">Calm Agent Sounds</a></p>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#listen">Listen</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="https://github.com/Canni22/calm-agent-sounds">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <h1 id="title">Quiet sounds for coding agents</h1>
+      <p class="lead">Know when Claude Code, Codex or your agent is done or needs you, without being startled. Two original packs you can listen to all day.</p>
+      <p class="meta">Free to use · Sounds: CC BY 4.0 · Scripts: MIT · CESP v1.0, works with peon-ping</p>
+    </section>
+
+    <section id="listen" class="wrap" aria-labelledby="listen-title">
+      <h2 id="listen-title">Listen</h2>
+      <p>Two variants per event, so repeated events don't sound mechanical. Every sound has a text label.</p>
+      <div id="packs"><p class="hint">Loading the packs…</p></div>
+    </section>
+
+    <section id="install" class="wrap" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <ol class="steps">
+        <li>
+          <p>Download and install (copies the packs to <code>~/.calm-agent-sounds</code>, changes no settings):</p>
+<pre><code>git clone https://github.com/Canni22/calm-agent-sounds
+sh calm-agent-sounds/install.sh</code></pre>
+        </li>
+        <li>
+          <p><strong>Claude Code:</strong> merge <a href="https://github.com/Canni22/calm-agent-sounds/blob/main/hooks/claude-code.json"><code>hooks/claude-code.json</code></a> into <code>~/.claude/settings.json</code>. Pick the pack with <code>CALM_PACK</code>.</p>
+        </li>
+        <li>
+          <p><strong>Codex:</strong> add to <code>~/.codex/config.toml</code>:</p>
+<pre><code>notify = ["sh", "/home/you/.calm-agent-sounds/play.sh", "task.complete"]</code></pre>
+        </li>
+        <li>
+          <p><strong>peon-ping</strong> (Cursor, Copilot, Windsurf and more):</p>
+<pre><code>peon packs install-local ~/.calm-agent-sounds/packs/calm-studio</code></pre>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sound design by <a href="https://github.com/Canni22">Canni</a>, designer and sound specialist at <a href="https://code-labor.com/?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=calm-agent-sounds">Code Labor</a>: AI solutions, apps &amp; software, built secure, ready to use.</p>
+      <p>Building with AI agents? <a href="https://code-labor.com/?utm_source=github&amp;utm_medium=demo&amp;utm_campaign=calm-agent-sounds#kontakt">Talk to Code Labor</a>.</p>
+      <p class="hint">Sounds: CC BY 4.0. Scripts: MIT. Synthesized in code, no samples.</p>
+    </div>
+  </footer>
+</body>
+</html>

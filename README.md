@@ -1,0 +1,101 @@
+# Calm Agent Sounds
+
+Quiet notification sounds for Claude Code, Codex and other coding agents.
+Know when your agent is done or needs you, without being startled.
+
+**[Listen to both packs →](https://canni22.github.io/calm-agent-sounds/)**
+
+Sounds: CC BY 4.0 · Scripts: MIT · [CESP v1.0](https://github.com/PeonPing/openpeon) packs · works with [peon-ping](https://github.com/PeonPing/peon-ping)
+
+## Packs
+
+| Pack | Sound | Choose it with |
+|---|---|---|
+| **Calm Studio** | marimba, felt and kalimba in a warm room | `CALM_PACK=calm-studio` (default) |
+| **Calm Glass** | glass, celesta and bell in an airy room | `CALM_PACK=calm-glass` |
+
+Each pack has two variants per event, so repeated events don't sound mechanical.
+
+| Event | Means | Claude Code hook |
+|---|---|---|
+| `session.start` | A session starts | `SessionStart` |
+| `task.acknowledge` | Your prompt was received | `UserPromptSubmit` |
+| `task.complete` | The agent is done | `Stop` |
+| `task.error` | Something failed | via peon-ping |
+| `input.required` | The agent needs you: a permission or a question | `Notification` |
+| `resource.limit` | A limit was hit: context, rate or credits | `PreCompact` |
+| `session.end` | The session ends | `SessionEnd` |
+| `task.progress` | A long task is still running | via peon-ping |
+
+## Install
+
+```sh
+git clone https://github.com/Canni22/calm-agent-sounds
+sh calm-agent-sounds/install.sh
+```
+
+This copies the packs and a small player script to `~/.calm-agent-sounds` and plays a test sound.
+It changes no settings file. On Windows, run it in Git Bash.
+
+### Claude Code
+
+Merge the `env` and `hooks` from [`hooks/claude-code.json`](hooks/claude-code.json) into `~/.claude/settings.json`
+(or a project's `.claude/settings.json`). Set `CALM_PACK` and `CALM_VOLUME` (0.0 to 1.0) in `env`.
+
+### Codex
+
+Add to `~/.codex/config.toml`, with your home folder in the path:
+
+```toml
+notify = ["sh", "/home/you/.calm-agent-sounds/play.sh", "task.complete"]
+```
+
+### peon-ping (Cursor, Copilot, Windsurf and more)
+
+```sh
+peon packs install-local ~/.calm-agent-sounds/packs/calm-studio
+```
+
+### Anything else
+
+The player takes a CESP event name, so any script can use it:
+
+```sh
+npm run build && ~/.calm-agent-sounds/play.sh task.complete || ~/.calm-agent-sounds/play.sh task.error
+```
+
+## Why calm
+
+- **No voices, no jokes.** Short instrumental cues you can hear a hundred times a day.
+- **Clear priorities.** `input.required` is the clearest sound, `task.progress` is barely there.
+- **One key.** All sounds share a key (D major pentatonic), so they never clash with each other.
+- **Never in the way.** The player runs in the background and never fails your agent: if a sound or an audio player is missing, it does nothing.
+
+## How the sounds are made
+
+Every sound is synthesized in code: no samples, no recordings, no AI audio models.
+The recipes live in [`synth/packs.mjs`](synth/packs.mjs). Rendering is deterministic and writes the WAV files,
+the CESP manifests with SHA-256 hashes, and the license files.
+
+```sh
+npm run render   # writes packs/
+npm test         # CESP checks, hashes, file sizes, and a check that the files match the recipes
+npm run dev      # listening page at http://localhost:4322
+```
+
+Sound design: [Canni](https://github.com/Canni22).
+
+## License
+
+- **Sounds** (`packs/`): [CC BY 4.0](packs/calm-studio/LICENSE). Free for any use, including commercial, as long as you give credit:
+
+  > "Calm Studio" from Calm Agent Sounds by Canni (Code Labor), https://github.com/Canni22/calm-agent-sounds, CC BY 4.0
+
+- **Scripts and code**: [MIT](LICENSE)
+
+---
+
+<sub>Made by [Canni](https://github.com/Canni22), designer and sound specialist at
+[Code Labor](https://code-labor.com/?utm_source=github&utm_medium=repo&utm_campaign=calm-agent-sounds):
+AI solutions, apps & software, built secure, ready to use.
+Building with AI agents? [Talk to us](https://code-labor.com/?utm_source=github&utm_medium=repo&utm_campaign=calm-agent-sounds#kontakt).</sub>

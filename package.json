@@ -1,0 +1,23 @@
+{
+  "name": "calm-agent-sounds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quiet, designed notification sounds for Claude Code, Codex and other coding agents. CESP sound packs, compatible with peon-ping.",
+  "type": "module",
+  "scripts": {
+    "render": "node synth/render.mjs",
+    "check": "node synth/render.mjs --check",
+    "test": "node --test \"test/*.test.mjs\"",
+    "dev": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Canni (https://github.com/Canni22)",
+  "license": "(MIT AND CC-BY-4.0)",
+  "homepage": "https://canni22.github.io/calm-agent-sounds/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Canni22/calm-agent-sounds.git"
+  }
+}

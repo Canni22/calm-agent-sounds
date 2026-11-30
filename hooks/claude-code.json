@@ -1,0 +1,14 @@
+{
+  "env": {
+    "CALM_PACK": "calm-studio",
+    "CALM_VOLUME": "0.6"
+  },
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "~/.calm-agent-sounds/play.sh session.start" }] }],
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "~/.calm-agent-sounds/play.sh task.acknowledge" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "~/.calm-agent-sounds/play.sh input.required" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "~/.calm-agent-sounds/play.sh task.complete" }] }],
+    "PreCompact": [{ "hooks": [{ "type": "command", "command": "~/.calm-agent-sounds/play.sh resource.limit" }] }],
+    "SessionEnd": [{ "hooks": [{ "type": "command", "command": "~/.calm-agent-sounds/play.sh session.end" }] }]
+  }
+}
