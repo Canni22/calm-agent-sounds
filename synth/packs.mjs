@@ -5,7 +5,7 @@
  *   - calm-studio: marimba, felt and kalimba in a warm room
  *   - calm-glass:  glass, celesta and bell in a larger, airy room
  * One key (D major pentatonic), two variants per category, so repeated events don't sound mechanical.
- * Levels follow how much attention an event deserves: input.required is the clearest,
+ * Loudness (LUFS, ITU-R BS.1770) follows how much attention an event deserves: input.required is the clearest,
  * task.progress barely there.
  *
  * Categories follow CESP v1.0 (https://github.com/PeonPing/openpeon). There is no user.spam sound:
@@ -55,7 +55,7 @@ function notes(o, p, instrument, list, bright = p.bright) {
 
 export const CATEGORIES = {
   'session.start': {
-    peakDb: -14,
+    lufs: -20,
     variants: [
       {
         label: 'Four rising notes',
@@ -71,14 +71,14 @@ export const CATEGORIES = {
     ],
   },
   'task.acknowledge': {
-    peakDb: -22,
+    lufs: -24,
     variants: [
       { label: 'One short chime', render: shot(0.4, (o, p) => notes(o, p, p.chime, [['A5', 0, 0.8, 0.3]])) },
       { label: 'One short note', render: shot(0.4, (o, p) => notes(o, p, p.lead, [['D6', 0, 0.8, 0.3]])) },
     ],
   },
   'task.complete': {
-    peakDb: -12,
+    lufs: -18,
     variants: [
       {
         label: 'Three rising chimes over a low note',
@@ -97,7 +97,7 @@ export const CATEGORIES = {
     ],
   },
   'task.error': {
-    peakDb: -13,
+    lufs: -20,
     variants: [
       {
         label: 'Two low falling notes',
@@ -113,7 +113,7 @@ export const CATEGORIES = {
     ],
   },
   'input.required': {
-    peakDb: -10,
+    lufs: -17,
     variants: [
       {
         label: 'Two calls of two notes',
@@ -126,21 +126,21 @@ export const CATEGORIES = {
     ],
   },
   'resource.limit': {
-    peakDb: -14,
+    lufs: -21,
     variants: [
       { label: 'The same low note twice', render: shot(0.9, (o, p) => notes(o, p, p.dull, [['A4', 0, 0.7, 0.5], ['A4', 0.18, 0.6, 0.7]], p.bright * 0.7)) },
       { label: 'A deep note twice', render: shot(0.9, (o, p) => notes(o, p, p.dull, [['D4', 0, 0.7, 0.6], ['D4', 0.2, 0.6, 0.8]], p.bright * 0.7)) },
     ],
   },
   'session.end': {
-    peakDb: -15,
+    lufs: -21,
     variants: [
       { label: 'Four falling notes', render: shot(1.2, (o, p) => notes(o, p, p.lead, [['D6', 0, 0.55, 0.5], ['A5', 0.1, 0.55, 0.5], ['F#5', 0.2, 0.55, 0.5], ['D5', 0.3, 0.65, 1]])) },
       { label: 'Three falling chimes', render: shot(1.2, (o, p) => notes(o, p, p.chime, [['A5', 0, 0.55, 0.6], ['E5', 0.12, 0.55, 0.6], ['D5', 0.24, 0.65, 1]])) },
     ],
   },
   'task.progress': {
-    peakDb: -24,
+    lufs: -26,
     variants: [
       { label: 'A soft double tick', render: shot(0.3, (o, p) => notes(o, p, 'wood', [['B5', 0, 0.6, 0.3], ['E6', 0.06, 0.5, 0.3]])) },
       { label: 'A soft single note', render: shot(0.4, (o, p) => notes(o, p, p.pad, [['F#5', 0, 0.7, 0.35]])) },

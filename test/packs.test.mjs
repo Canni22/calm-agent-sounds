@@ -69,3 +69,26 @@ test('play.sh picks a sound of the right category and stays quiet otherwise', { 
   assert.match(run(['input.required'], { CALM_PACK: 'calm-glass' }), /packs\/calm-glass\/sounds\/input-required-[12]\.wav$/);
   assert.equal(run(['user.spam']), '');
 });
+
+// Mirrors the audio checks of the PeonPing registry (.github/scripts/quality-check.py), so the packs get no warnings.
+test('packs pass the registry audio checks without warnings', async () => {
+  const { lufs, trailingSilence, peakDb, readWav } = await import('../synth/loudness.mjs');
+  for (const pack of packs) {
+    const values = [];
+    for (const f of readdirSync(`${root}packs/${pack}/sounds`)) {
+      const { samples, rate } = readWav(readFileSync(`${root}packs/${pack}/sounds/${f}`));
+      const seconds = samples.length / rate;
+      assert.ok(seconds >= 0.1 && seconds <= 5, `${pack}/${f}: length ${seconds}`);
+      assert.ok(peakDb(samples) < -0.5, `${pack}/${f}: peak`);
+      assert.ok(trailingSilence(samples, rate) <= 0.5, `${pack}/${f}: trailing silence`);
+      const l = lufs(samples, rate);
+      if (l !== null) {
+        assert.ok(l >= -35 && l <= -8, `${pack}/${f}: ${l.toFixed(1)} LUFS`);
+        values.push(l);
+      }
+    }
+    values.sort((a, b) => a - b);
+    assert.ok(values[Math.floor(values.length / 2)] > -26, `${pack}: median loudness`);
+    assert.ok(values.at(-1) - values[0] < 15, `${pack}: loudness spread`);
+  }
+});

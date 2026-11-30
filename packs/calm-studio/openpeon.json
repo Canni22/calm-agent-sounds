@@ -2,7 +2,7 @@
   "cesp_version": "1.0",
   "name": "calm-studio",
   "display_name": "Calm Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Quiet, warm notification sounds for long coding sessions: marimba, felt and kalimba. Original, synthesized in code.",
   "author": {
     "name": "Canni",
@@ -23,12 +23,12 @@
         {
           "file": "sounds/session-start-1.wav",
           "label": "Four rising notes",
-          "sha256": "d76316cbc8a1bd12e8dae5e566ea7d4ec04c1b4fcab9c50761def2ede103e0d2"
+          "sha256": "d49b945f19788f8cb8ec34ea097f2fb41fee7b767963b69b196c2cec0df742bf"
         },
         {
           "file": "sounds/session-start-2.wav",
           "label": "Four rising chimes",
-          "sha256": "ff692f57ea77d9962386795a65fd2f720773e321fdb66136f4be9677b335612b"
+          "sha256": "7d1e161ac4edb1b98738b0b274b1cebf92b4f284d730540968b14238c3717626"
         }
       ]
     },
@@ -37,12 +37,12 @@
         {
           "file": "sounds/task-acknowledge-1.wav",
           "label": "One short chime",
-          "sha256": "64ed03c6a16b6873ab86578cdbccdbbb52bf87dcd6c37705cec3c63c1f4dc573"
+          "sha256": "83cc752d3733e631eff373cb5c284304feaad4c43ebba13704f2f6ed3d63c9e8"
         },
         {
           "file": "sounds/task-acknowledge-2.wav",
           "label": "One short note",
-          "sha256": "3a2a8291442ff84944f5c84d33a82c78d1207539d27cb947324aefeddd21bbc5"
+          "sha256": "7519e475c2e6df69e3c7fb855b5cebcadbbc291ba04b0fdc33c8ebe4e475dab1"
         }
       ]
     },
@@ -51,12 +51,12 @@
         {
           "file": "sounds/task-complete-1.wav",
           "label": "Three rising chimes over a low note",
-          "sha256": "569d0eb3b0f9f6a388b6f935927fb1efa19c1e405a86e25487b758192a65cf08"
+          "sha256": "036811db261bfe9117a4e9bc99580d71ce706960239e78448b86cc57a95c9244"
         },
         {
           "file": "sounds/task-complete-2.wav",
           "label": "Three rising notes and a sparkle",
-          "sha256": "4dad28957a4f8f77b3068e602bb3595b6f514b811c37564a47d9a0972b4dfe12"
+          "sha256": "92fb96a21dcbd0cb1117036f92b5d567bebdc7197584520dce2e853071d8ad8c"
         }
       ]
     },
@@ -65,12 +65,12 @@
         {
           "file": "sounds/task-error-1.wav",
           "label": "Two low falling notes",
-          "sha256": "72528b6a890dc7d41b4f3d6b83817674f58f990cefbec3b70e75eb27c221859d"
+          "sha256": "230de027ae76bf5d1d800824df479050025bc1de21cbd94423f9add441b64565"
         },
         {
           "file": "sounds/task-error-2.wav",
           "label": "A falling, unresolved pair",
-          "sha256": "b3ff4bcb046bf7f7aa38a4ce83b9ca8418363f62c746d474e88057ae6a26d34a"
+          "sha256": "c6880fd707ec0a782fd9b4b02854dc4e39d51c75914689c9353f340b3daca847"
         }
       ]
     },
@@ -79,12 +79,12 @@
         {
           "file": "sounds/input-required-1.wav",
           "label": "Two calls of two notes",
-          "sha256": "53ea6b9487cb2311f528e6d3f6e69892c8d8ca8c0aaa73f6b782c6c0aa5a6384"
+          "sha256": "290a175c74eb4706b759b0d7a428ccb88c53a1a8b663d91db9c97db6e4f169ed"
         },
         {
           "file": "sounds/input-required-2.wav",
           "label": "A call that rises like a question",
-          "sha256": "7e8ccb960bcdb5c4ad6ebd6960f3af4df3763e13f180e488278f3501d9771f3b"
+          "sha256": "5713ddd76a9e131acdd3466de8c127465d503da4179fb35bf1ca1d3e6dc29125"
         }
       ]
     },
@@ -93,12 +93,12 @@
         {
           "file": "sounds/resource-limit-1.wav",
           "label": "The same low note twice",
-          "sha256": "fca2d01862cd5c0ac125328ac82539028937f6fdd9217a1400f75c0a16ccbdf8"
+          "sha256": "b38aea55480abc67b61df03343a40e9717320b5031cbc9fda1a4a3f09930ef35"
         },
         {
           "file": "sounds/resource-limit-2.wav",
           "label": "A deep note twice",
-          "sha256": "32adaab2eba40a3eaaeebd68c9615ee3c83e47a48256e9e8b2195a81e0f0863c"
+          "sha256": "4e700efffacff899bef874ec5abc126d3912ee6e75150cdb333953a8a8e4cee4"
         }
       ]
     },
@@ -107,12 +107,12 @@
         {
           "file": "sounds/session-end-1.wav",
           "label": "Four falling notes",
-          "sha256": "f345f7b5f4a077871b47686f764fd248f072417b2b749ed539268c5f9a04be29"
+          "sha256": "cbbe66eea36260ac921ca758c135b5942e0fac39c8c8d670411bf64b02437c41"
         },
         {
           "file": "sounds/session-end-2.wav",
           "label": "Three falling chimes",
-          "sha256": "249886782ebbdad34e6b0a17c2f99c04d7f9c49e46ed34e098f30550b05be78b"
+          "sha256": "11514d666a06a3e7ca7e11e7b0c022735e30adbc8b2bf77b4731b9b617672d92"
         }
       ]
     },
@@ -121,12 +121,12 @@
         {
           "file": "sounds/task-progress-1.wav",
           "label": "A soft double tick",
-          "sha256": "8c3540ec894c3c114585dfb7b8235bd770b13fde8399302ed6bc8ee2749453bb"
+          "sha256": "967fddc0b1c59ae70598eb57e45c9009aac5c2efddbf04b13cb9cffb8b21653f"
         },
         {
           "file": "sounds/task-progress-2.wav",
           "label": "A soft single note",
-          "sha256": "7bcb350345eb3e0c33b26f23413e3991b6f93f82fe65feecf862fc662ec8d0ae"
+          "sha256": "b9f12ee88424ab19162607f559f61064219959783951aaf6d9fb9f28611795e8"
         }
       ]
     }

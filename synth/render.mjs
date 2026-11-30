@@ -10,8 +10,34 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { finish, measure, wav } from './engine.mjs';
+import { RATE, finish, measure, wav } from './engine.mjs';
+import { lufs } from './loudness.mjs';
 import { CATEGORIES, PACKS, fileName } from './packs.mjs';
+
+const PEAK_CEILING_DB = -1.5; // headroom for inter-sample peaks
+const TAIL_FLOOR_DB = -45; // the tail ends once the sound stays below this level
+const TAIL_FADE_S = 0.08;
+
+/**
+ * Mastering for notification sounds: bring the sound to a target integrated loudness (LUFS),
+ * keep the peak below the ceiling, then end the tail where it fades below -45 dBFS with a short fade.
+ * Clips under 0.5 s have no reliable integrated loudness; they are measured padded to 0.5 s.
+ */
+export function master(samples, targetLufs) {
+  const measured = lufs(samples.length >= RATE / 2 ? samples : Float32Array.from({ length: RATE / 2 }, (_, i) => samples[i] ?? 0), RATE);
+  let peak = 0;
+  for (const v of samples) peak = Math.max(peak, Math.abs(v));
+  const gainDb = Math.min(targetLufs - measured, PEAK_CEILING_DB - 20 * Math.log10(peak));
+  const g = Math.pow(10, gainDb / 20);
+  const out = samples.map((v) => v * g);
+  const floor = Math.pow(10, TAIL_FLOOR_DB / 20);
+  let end = out.length - 1;
+  while (end > 0 && Math.abs(out[end]) < floor) end--;
+  const cut = out.slice(0, Math.min(out.length, end + Math.round(TAIL_FADE_S * RATE)));
+  const fade = Math.min(cut.length, Math.round(TAIL_FADE_S * RATE));
+  for (let i = 0; i < fade; i++) cut[cut.length - 1 - i] *= 0.5 - 0.5 * Math.cos((Math.PI * i) / fade);
+  return cut;
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
@@ -25,7 +51,7 @@ export function renderPack(packName) {
   for (const [category, def] of Object.entries(CATEGORIES)) {
     categories[category] = { sounds: [] };
     def.variants.forEach((variant, i) => {
-      const samples = finish(variant.render(pack), { space: pack.space, peakDb: def.peakDb });
+      const samples = master(finish(variant.render(pack), { space: pack.space, peakDb: -12 }), def.lufs);
       const bytes = wav(samples);
       const file = `sounds/${fileName(category, i)}`;
       files[file] = { bytes, seconds: measure(samples).seconds };

@@ -77,7 +77,9 @@ npm run build && ~/.calm-agent-sounds/play.sh task.complete || ~/.calm-agent-sou
 
 Every sound is synthesized in code: no samples, no recordings, no AI audio models.
 The recipes live in [`synth/packs.mjs`](synth/packs.mjs). Rendering is deterministic and writes the WAV files,
-the CESP manifests with SHA-256 hashes, and the license files.
+the CESP manifests with SHA-256 hashes, and the license files. Each event is mastered to a loudness target
+(ITU-R BS.1770, from -17 LUFS for `input.required` down to -26 LUFS for `task.progress`), and the tests check the
+audio rules of the PeonPing registry.
 
 ```sh
 npm run render   # writes packs/
