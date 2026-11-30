@@ -1,0 +1,16 @@
+name: Pack request
+description: Suggest a new calm pack or a change to an event sound
+labels: ["pack request"]
+body:
+  - type: input
+    id: moment
+    attributes:
+      label: Which event or mood is it about?
+      placeholder: "e.g. \"a softer input.required\" or \"a pack with wooden sounds\""
+    validations:
+      required: true
+  - type: textarea
+    id: feel
+    attributes:
+      label: How should it feel?
+      description: Short or long, soft or clear, a reference sound you like
