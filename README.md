@@ -99,7 +99,7 @@ Sound design: [Canni](https://github.com/Canni22).
 
 ---
 
-<sub>Made by [Canni](https://github.com/Canni22), designer and sound specialist at
+<sub>Made by [Canni](https://github.com/Canni22), design engineer at
 [Code Labor](https://code-labor.com/?utm_source=github&utm_medium=repo&utm_campaign=calm-agent-sounds):
 AI solutions, apps & software, built secure, ready to use.
 Building with AI agents? [Talk to us](https://code-labor.com/?utm_source=github&utm_medium=repo&utm_campaign=calm-agent-sounds#kontakt).</sub>
