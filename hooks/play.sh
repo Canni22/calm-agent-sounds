@@ -40,8 +40,9 @@ play() {
   elif command -v aplay >/dev/null 2>&1; then
     aplay -q "$file"
   elif command -v powershell.exe >/dev/null 2>&1; then
-    win="$(cygpath -w "$file" 2>/dev/null || printf '%s' "$file")"
-    powershell.exe -NoProfile -NonInteractive -Command "(New-Object Media.SoundPlayer '$win').PlaySync()"
+    # The path goes in as an environment variable, so a ' in a folder name cannot break the command.
+    CALM_FILE="$(cygpath -w "$file" 2>/dev/null || printf '%s' "$file")" \
+      powershell.exe -NoProfile -NonInteractive -Command '(New-Object Media.SoundPlayer $env:CALM_FILE).PlaySync()'
   fi
 }
 
