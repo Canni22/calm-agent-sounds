@@ -1,0 +1,38 @@
+{
+  "name": "calm-agent-sounds",
+  "displayName": "Calm Agent Sounds",
+  "version": "0.1.0",
+  "description": "Quiet notification sounds for Claude Code: hear when Claude is done, needs you or runs into an error. Two sound packs, original and synthesized in code.",
+  "author": {
+    "name": "Canni (Code Labor)",
+    "url": "https://github.com/Canni22"
+  },
+  "homepage": "https://canni22.github.io/calm-agent-sounds/",
+  "repository": "https://github.com/Canni22/calm-agent-sounds",
+  "license": "(MIT AND CC-BY-4.0)",
+  "keywords": ["sounds", "notifications", "hooks", "audio", "calm"],
+  "userConfig": {
+    "pack": {
+      "type": "string",
+      "title": "Sound pack",
+      "description": "Calm Studio: marimba, felt and kalimba. Calm Glass: glass, celesta and bell.",
+      "options": ["Calm Studio", "Calm Glass"],
+      "default": "Calm Studio"
+    },
+    "volume": {
+      "type": "number",
+      "title": "Volume",
+      "description": "0 to 100. At 0 there is no sound.",
+      "min": 0,
+      "max": 100,
+      "default": 60
+    },
+    "sounds": {
+      "type": "string",
+      "title": "Which sounds",
+      "description": "Important only: Claude is done, needs you, ran into an error or hit a limit.",
+      "options": ["All", "Important only"],
+      "default": "All"
+    }
+  }
+}

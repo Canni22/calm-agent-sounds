@@ -1,0 +1,15 @@
+{
+  "name": "calm-agent-sounds",
+  "description": "Quiet notification sounds for Claude Code",
+  "owner": {
+    "name": "Canni (Code Labor)",
+    "url": "https://github.com/Canni22"
+  },
+  "plugins": [
+    {
+      "name": "calm-agent-sounds",
+      "source": "./",
+      "description": "Hear when Claude is done, needs you or runs into an error. Quiet, original sounds in two packs."
+    }
+  ]
+}

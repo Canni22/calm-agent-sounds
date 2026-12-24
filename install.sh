@@ -9,7 +9,7 @@ dest="${CALM_HOME:-$HOME/.calm-agent-sounds}"
 
 mkdir -p "$dest"
 cp -R "$src/packs" "$dest/"
-cp "$src/hooks/play.sh" "$dest/play.sh"
+cp "$src/hooks/play.sh" "$src/hooks/windows.ps1" "$dest/"
 chmod +x "$dest/play.sh"
 
 "$dest/play.sh" session.start
@@ -18,7 +18,9 @@ cat <<EOT
 
 Calm Agent Sounds is installed in $dest
 
-Claude Code: merge the "env" and "hooks" from
+Claude Code: the plugin is easier. In Claude Code, type
+  /plugin install calm-agent-sounds --marketplace Canni22/calm-agent-sounds
+Without the plugin, merge the "env" and "hooks" from
   $src/hooks/claude-code.json
 into ~/.claude/settings.json (or a project's .claude/settings.json).
 

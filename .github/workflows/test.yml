@@ -9,10 +9,32 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Write numbers with a comma
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: Set-Culture de-DE
       - run: npm test
+      - name: Check the plugin files
+        run: claude plugin validate . --strict
+      - name: Test again without Git Bash
+        if: runner.os == 'Windows'
+        run: |
+          Rename-Item 'C:\Program Files\Git' Git-away
+          npm test
+          $result = $LASTEXITCODE
+          Rename-Item 'C:\Program Files\Git-away' Git
+          exit $result

@@ -1,0 +1,97 @@
+{
+  "description": "One short sound per event, played in the background. In each command, the first line is for sh and Git Bash, the second for PowerShell on Windows without Git Bash.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/play.sh\" session.start\n& \"${CLAUDE_PLUGIN_ROOT}/hooks/play.cmd\" session.start",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/play.sh\" task.acknowledge\n& \"${CLAUDE_PLUGIN_ROOT}/hooks/play.cmd\" task.acknowledge",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "matcher": "calm-agent-sounds:listen",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/play.sh\" listen\n& \"${CLAUDE_PLUGIN_ROOT}/hooks/play.cmd\" listen",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog|elicitation_url_dialog|agent_needs_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/play.sh\" input.required\n& \"${CLAUDE_PLUGIN_ROOT}/hooks/play.cmd\" input.required",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/play.sh\" task.complete\n& \"${CLAUDE_PLUGIN_ROOT}/hooks/play.cmd\" task.complete",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/play.sh\" turn.failed\n& \"${CLAUDE_PLUGIN_ROOT}/hooks/play.cmd\" turn.failed",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/play.sh\" resource.limit\n& \"${CLAUDE_PLUGIN_ROOT}/hooks/play.cmd\" resource.limit",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "prompt_input_exit|logout|other",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec sh \"${CLAUDE_PLUGIN_ROOT}/hooks/play.sh\" session.end\n& \"${CLAUDE_PLUGIN_ROOT}/hooks/play.cmd\" session.end"
+          }
+        ]
+      }
+    ]
+  }
+}

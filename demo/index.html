@@ -43,12 +43,13 @@
       <h2 id="install-title">Install</h2>
       <ol class="steps">
         <li>
-          <p>Download and install (copies the packs to <code>~/.calm-agent-sounds</code>, changes no settings):</p>
-<pre><code>git clone https://github.com/Canni22/calm-agent-sounds
-sh calm-agent-sounds/install.sh</code></pre>
+          <p><strong>Claude Code:</strong> type this in Claude Code. Choose pack and volume in <code>/config</code>.</p>
+<pre><code>/plugin install calm-agent-sounds --marketplace Canni22/calm-agent-sounds</code></pre>
         </li>
         <li>
-          <p><strong>Claude Code:</strong> merge <a href="https://github.com/Canni22/calm-agent-sounds/blob/main/hooks/claude-code.json"><code>hooks/claude-code.json</code></a> into <code>~/.claude/settings.json</code>. Pick the pack with <code>CALM_PACK</code>.</p>
+          <p><strong>Other agents:</strong> download and install (copies the packs to <code>~/.calm-agent-sounds</code>, changes no settings):</p>
+<pre><code>git clone https://github.com/Canni22/calm-agent-sounds
+sh calm-agent-sounds/install.sh</code></pre>
         </li>
         <li>
           <p><strong>Codex:</strong> add to <code>~/.codex/config.toml</code>:</p>

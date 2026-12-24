@@ -7,29 +7,57 @@ Know when your agent is done or needs you, without being startled.
 
 **[Listen to both packs →](https://canni22.github.io/calm-agent-sounds/)**
 
+In Claude Code, one line installs the plugin:
+
+```
+/plugin install calm-agent-sounds --marketplace Canni22/calm-agent-sounds
+```
+
 Sounds: CC BY 4.0 · Scripts: MIT · [CESP v1.0](https://github.com/PeonPing/openpeon) packs · works with [peon-ping](https://github.com/PeonPing/peon-ping)
 
 ## Packs
 
-| Pack | Sound | Choose it with |
+| Pack | Sound | Without the plugin |
 |---|---|---|
-| **Calm Studio** | marimba, felt and kalimba in a warm room | `CALM_PACK=calm-studio` (default) |
+| **Calm Studio** (default) | marimba, felt and kalimba in a warm room | `CALM_PACK=calm-studio` |
 | **Calm Glass** | glass, celesta and bell in an airy room | `CALM_PACK=calm-glass` |
 
-Each pack has two variants per event, so repeated events don't sound mechanical.
+In the plugin, choose the pack in `/config`. Each pack has two variants per event, so repeated events don't sound mechanical.
 
 | Event | Means | Claude Code hook |
 |---|---|---|
 | `session.start` | A session starts | `SessionStart` |
 | `task.acknowledge` | Your prompt was received | `UserPromptSubmit` |
 | `task.complete` | The agent is done | `Stop` |
-| `task.error` | Something failed | via peon-ping |
+| `task.error` | Something failed | `StopFailure` (plugin) |
 | `input.required` | The agent needs you: a permission or a question | `Notification` |
-| `resource.limit` | A limit was hit: context, rate or credits | `PreCompact` |
+| `resource.limit` | A limit was hit: context, rate or credits | `PreCompact`, `StopFailure` (plugin) |
 | `session.end` | The session ends | `SessionEnd` |
 | `task.progress` | A long task is still running | via peon-ping |
 
 ## Install
+
+### Claude Code
+
+```
+/plugin install calm-agent-sounds --marketplace Canni22/calm-agent-sounds
+```
+
+It works right away, on macOS, Windows and Linux. You need Claude Code 2.1.275 or later (`claude update`).
+
+- **Hear every sound:** `/calm-agent-sounds:listen`. Add `studio` or `glass` for a certain pack.
+- **Change pack, volume or which sounds play:** open `/config` and type `calm`. "Important only" keeps the sounds for
+  done, needs you, error and limit.
+
+The plugin only plays sounds. It sends nothing and changes none of your settings. In scripts (`claude -p`) and in cloud
+sessions it stays silent.
+
+Did you add the hooks to your `settings.json` before there was a plugin? Take them out, or every sound plays twice.
+
+**No sound?** It plays on the computer where Claude Code runs, so there is none over SSH or in a container.
+On Linux you need `pw-play` (PipeWire), `paplay` (PulseAudio) or `aplay` (ALSA).
+
+### Without the plugin
 
 ```sh
 git clone https://github.com/Canni22/calm-agent-sounds
@@ -39,20 +67,20 @@ sh calm-agent-sounds/install.sh
 This copies the packs and a small player script to `~/.calm-agent-sounds` and plays a test sound.
 It changes no settings file. On Windows, run it in Git Bash.
 
-### Claude Code
-
-Merge the `env` and `hooks` from [`hooks/claude-code.json`](hooks/claude-code.json) into `~/.claude/settings.json`
-(or a project's `.claude/settings.json`). Set `CALM_PACK` and `CALM_VOLUME` (0.0 to 1.0) in `env`.
+For Claude Code, merge the `env` and `hooks` from [`hooks/claude-code.json`](hooks/claude-code.json) into
+`~/.claude/settings.json` (or a project's `.claude/settings.json`). Set `CALM_PACK` and `CALM_VOLUME` (0.0 to 1.0) in `env`.
 
 ### Codex
 
-Add to `~/.codex/config.toml`, with your home folder in the path:
+Run `install.sh` as above, then add to `~/.codex/config.toml`, with your home folder in the path:
 
 ```toml
 notify = ["sh", "/home/you/.calm-agent-sounds/play.sh", "task.complete"]
 ```
 
 ### peon-ping (Cursor, Copilot, Windsurf and more)
+
+After `install.sh`:
 
 ```sh
 peon packs install-local ~/.calm-agent-sounds/packs/calm-studio
@@ -83,7 +111,7 @@ audio rules of the PeonPing registry.
 
 ```sh
 npm run render   # writes packs/
-npm test         # CESP checks, hashes, file sizes, and a check that the files match the recipes
+npm test         # CESP checks, hashes, that the files match the recipes, and the plugin in the real Claude Code
 npm run dev      # listening page at http://localhost:4322
 ```
 
