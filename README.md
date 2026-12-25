@@ -54,6 +54,8 @@ It works right away, on macOS, Windows and Linux. You need Claude Code 2.1.275 o
 The plugin only plays sounds. It sends nothing and changes none of your settings. In scripts (`claude -p`) and in cloud
 sessions it stays silent.
 
+**New version?** Type `/plugin`, open Marketplaces, choose `calm-agent-sounds` and then Update marketplace.
+
 Did you add the hooks to your `settings.json` before there was a plugin? Take them out, or every sound plays twice.
 
 **No sound?** It plays on the computer where Claude Code runs, so there is none over SSH or in a container.
