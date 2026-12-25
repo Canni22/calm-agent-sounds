@@ -48,6 +48,8 @@ It works right away, on macOS, Windows and Linux. You need Claude Code 2.1.275 o
 - **Hear every sound:** `/calm-agent-sounds:listen`. Add `studio` or `glass` for a certain pack.
 - **Change pack, volume or which sounds play:** open `/config` and type `calm`. "Important only" keeps the sounds for
   done, needs you, error and limit.
+- **Done means done:** there is no sound while agents are still working in the background, or when another hook sends
+  Claude back to work, as [Dauerbetrieb](https://github.com/Canni22/dauerbetrieb) does.
 
 The plugin only plays sounds. It sends nothing and changes none of your settings. In scripts (`claude -p`) and in cloud
 sessions it stays silent.
@@ -55,7 +57,7 @@ sessions it stays silent.
 Did you add the hooks to your `settings.json` before there was a plugin? Take them out, or every sound plays twice.
 
 **No sound?** It plays on the computer where Claude Code runs, so there is none over SSH or in a container.
-On Linux you need `pw-play` (PipeWire), `paplay` (PulseAudio) or `aplay` (ALSA).
+On Linux you need `paplay` (PulseAudio or PipeWire), `pw-play` (PipeWire) or `aplay` (ALSA, always at full volume).
 
 ### Without the plugin
 

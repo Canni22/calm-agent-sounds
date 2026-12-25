@@ -21,6 +21,27 @@ if ($Sound) {
 }
 
 # From here on: the rules of play.sh for the Claude Code plugin.
+function Test-SentBack {
+  if ($json -notmatch '"transcript_path":"([^"]*)"') { return $false }
+  $transcript = $Matches[1].Replace('\\', '\')
+  if (-not (Test-Path -LiteralPath $transcript)) { return $false }
+  for ($i = 0; $i -lt 10; $i++) {
+    Start-Sleep -Milliseconds 200
+    $outcome = ''
+    foreach ($line in Get-Content -LiteralPath $transcript -Tail 40) {
+      if ($line.Contains('"type":"assistant"')) { $outcome = '' }
+      if ($line.Contains('"subtype":"stop_hook_summary"')) {
+        $outcome = 'done'
+        if ($line.Contains('"hookAdditionalContext":["') -or
+          ($line.Contains('"hookErrors":["') -and $line.Contains('"failedHookErrorIndexes":[]'))) { $outcome = 'back' }
+      }
+      if ($line.Contains('"subtype":"turn_duration"')) { $outcome = 'done' }
+    }
+    if ($outcome) { break }
+  }
+  return $outcome -eq 'back'
+}
+
 if ($env:CLAUDE_CODE_ENTRYPOINT -like 'sdk-*' -or $env:CLAUDE_CODE_REMOTE -eq 'true') { exit 0 }
 
 $pack = 'calm-studio'
@@ -31,7 +52,7 @@ $Volume = [Math]::Min(1.0, [Math]::Max(0.0, $percent / 100))
 if ($Volume -le 0) { exit 0 }
 
 $json = ''
-if ([Console]::IsInputRedirected) { $json = [Console]::In.ReadToEnd() }
+if ([Console]::IsInputRedirected) { $json = [IO.StreamReader]::new([Console]::OpenStandardInput()).ReadToEnd() } # UTF-8
 $listen = "$env:CLAUDE_PLUGIN_DATA\listen"
 
 switch ($Category) {
@@ -50,6 +71,8 @@ switch ($Category) {
       $Category = 'demo'
       $pack = [IO.File]::ReadAllText($listen)
       Remove-Item -LiteralPath $listen
+    } elseif ($json -match '"type":"(subagent|workflow)"' -or (Test-SentBack)) {
+      exit 0
     }
   }
   'turn.failed' {

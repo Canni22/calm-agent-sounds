@@ -18,6 +18,26 @@ volume="${CALM_VOLUME:-0.6}"
 # Numbers have a point here, even where people write 0,6.
 awk() { LC_ALL=C command awk "$@"; }
 
+# True if another Stop hook has just sent Claude back to work, as Dauerbetrieb does. Claude Code notes
+# in the transcript what the Stop hooks said, normally at once. When in doubt, the sound plays.
+sent_back() {
+  transcript="$(printf '%s' "$event" | sed -n 's/.*"transcript_path":"\([^"]*\)".*/\1/p' | sed 's/\\\\/\//g')"
+  [ -r "$transcript" ] || return 1
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    sleep 0.2
+    outcome="$(tail -n 40 "$transcript" 2>/dev/null | awk '
+      /"type":"assistant"/ { outcome = "" }
+      /"subtype":"stop_hook_summary"/ {
+        outcome = "done"
+        if (/"hookAdditionalContext":\["/ || (/"hookErrors":\["/ && /"failedHookErrorIndexes":\[\]/)) outcome = "back"
+      }
+      /"subtype":"turn_duration"/ { outcome = "done" }
+      END { print outcome }')"
+    [ -z "$outcome" ] || break
+  done
+  [ "$outcome" = back ]
+}
+
 # Started by the Claude Code plugin. windows.ps1 follows the same rules without Git Bash.
 if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
   # Nobody is listening in scripts (claude -p, Agent SDK) and in cloud sessions.
@@ -52,6 +72,10 @@ if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
         category=demo
         pack="$(cat "$listen")"
         rm -f "$listen"
+      else
+        # Agents that still run in the background wake Claude up again. It isn't done yet.
+        case "$event" in *'"type":"subagent"'* | *'"type":"workflow"'*) exit 0 ;; esac
+        sent_back && exit 0
       fi
       ;;
     turn.failed)
@@ -85,20 +109,19 @@ windows_path() {
   cygpath -w "$1" 2>/dev/null || wslpath -w "$1" 2>/dev/null || printf '%s\n' "$1"
 }
 
+# paplay comes before pw-play: it also works with PipeWire, while pw-play waits forever where PipeWire
+# only handles video (Ubuntu 22.04). If a player fails, the next one gets its turn.
+# paplay's scale is cubic, so it needs the cube root to be as loud as the others.
 play() {
-  if command -v afplay >/dev/null 2>&1; then
-    afplay -v "$volume" "$1"
-  elif command -v pw-play >/dev/null 2>&1; then
-    pw-play --volume "$volume" "$1"
-  elif command -v paplay >/dev/null 2>&1; then
-    paplay --volume "$(awk -v v="$volume" 'BEGIN { printf "%d", v * 65536 }')" "$1"
-  elif command -v aplay >/dev/null 2>&1; then
-    aplay -q "$1"
-  elif command -v powershell.exe >/dev/null 2>&1; then
-    powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass \
-      -File "$(windows_path "$here/windows.ps1")" -Sound "$(windows_path "$1")" -Volume "$volume"
-  fi
+  has afplay && afplay -v "$volume" "$1" && return
+  has paplay && paplay --volume "$(awk -v v="$volume" 'BEGIN { printf "%d", v ^ (1 / 3) * 65536 }')" "$1" && return
+  has pw-play && timeout 10 pw-play --volume "$volume" "$1" && return
+  has aplay && aplay -q "$1" && return
+  has powershell.exe && powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass \
+    -File "$(windows_path "$here/windows.ps1")" -Sound "$(windows_path "$1")" -Volume "$volume"
 }
+
+has() { command -v "$1" >/dev/null 2>&1; }
 
 if [ "$category" = demo ]; then
   set -- session.start task.acknowledge task.complete task.error input.required resource.limit session.end task.progress

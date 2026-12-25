@@ -1,7 +1,7 @@
 {
   "name": "calm-agent-sounds",
   "displayName": "Calm Agent Sounds",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Quiet notification sounds for Claude Code: hear when Claude is done, needs you or runs into an error. Two sound packs, original and synthesized in code.",
   "author": {
     "name": "Canni (Code Labor)",

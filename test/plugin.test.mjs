@@ -54,25 +54,37 @@ const newFolder = () => {
 const players = [
   ['play.sh', 'sh', [path.join(plugin, 'hooks', 'play.sh')]],
   ['windows.ps1', 'powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(plugin, 'hooks', 'windows.ps1'), '-Category']],
-];
-for (const [name, program, args] of players) {
-  const missing = spawnSync(program, name === 'play.sh' ? ['-c', 'exit 0'] : ['-NoProfile', '-Command', 'exit 0']).status !== 0;
-  const options = { skip: missing && `${program} is not here`, timeout: 120_000 };
+].map(([name, program, args]) => {
   const data = path.join(base, `data-${name}`);
   mkdirSync(data);
-
-  const play = (event, input = {}, env = {}) => {
-    const folder = newFolder();
-    const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE|CALM)_/.test(k)));
-    const r = spawnSync(program, [...args, event], {
-      env: { ...clean, CLAUDE_PLUGIN_ROOT: plugin, CLAUDE_PLUGIN_DATA: data, CLAUDE_CODE_ENTRYPOINT: 'cli', CALM_DRY_RUN: folder, ...env },
-      input: JSON.stringify(input),
-      encoding: 'utf8',
-    });
-    // Claude Code would add output to the conversation.
-    assert.deepEqual([r.status, r.stdout, r.stderr], [0, '', '']);
-    return read(folder);
+  return {
+    name,
+    here: spawnSync(program, name === 'play.sh' ? ['-c', 'exit 0'] : ['-NoProfile', '-Command', 'exit 0']).status === 0,
+    play(event, input = {}, env = {}) {
+      const folder = newFolder();
+      const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE|CALM)_/.test(k)));
+      const r = spawnSync(program, [...args, event], {
+        env: { ...clean, CLAUDE_PLUGIN_ROOT: plugin, CLAUDE_PLUGIN_DATA: data, CLAUDE_CODE_ENTRYPOINT: 'cli', CALM_DRY_RUN: folder, ...env },
+        input: JSON.stringify(input),
+        encoding: 'utf8',
+      });
+      // Claude Code would add output to the conversation.
+      assert.deepEqual([r.status, r.stdout, r.stderr], [0, '', '']);
+      return read(folder);
+    },
   };
+});
+// A transcript as Claude Code writes it, in a folder with an umlaut
+let transcripts = 0;
+const transcript = (...lines) => {
+  const file = path.join(base, 'Jürgen', `${transcripts++}.jsonl`);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, lines.map((line) => (typeof line === 'string' ? line : JSON.stringify(line)) + '\n').join(''));
+  return { transcript_path: file };
+};
+
+for (const { name, here, play } of players) {
+  const options = { skip: !here && 'not on this system', timeout: 120_000 };
 
   test(`${name}: every hook has its sound`, options, () => {
     for (const [event, [{ hooks: [hook] }]] of Object.entries(hooks)) {
@@ -104,6 +116,25 @@ for (const [name, program, args] of players) {
     for (const env of [{ CLAUDE_CODE_ENTRYPOINT: 'sdk-cli' }, { CLAUDE_CODE_REMOTE: 'true' }]) assert.deepEqual(play('task.complete', {}, env), {});
   });
 
+  test(`${name}: done means done`, options, () => {
+    const done = (input) => Object.keys(play('task.complete', input)).length === 1;
+    const task = (type) => ({ background_tasks: [{ id: 'a1', type, status: 'running', description: '"type":"subagent"' }] });
+    assert.equal(done(task('subagent')), false, 'an agent in the background wakes Claude up again');
+    assert.equal(done(task('workflow')), false);
+    assert.equal(done(task('shell')), true, 'a server in the background can run forever');
+
+    // Another Stop hook can send Claude back to work.
+    const said = { type: 'assistant', message: { role: 'assistant', content: [{ type: 'text', text: '"subtype":"turn_duration"' }] } };
+    const hooks = (hookErrors, failedHookErrorIndexes, hookAdditionalContext) => ({ type: 'system', subtype: 'stop_hook_summary', hookCount: 2, hookErrors, failedHookErrorIndexes, hookAdditionalContext });
+    const ended = { type: 'system', subtype: 'turn_duration', durationMs: 5 };
+    assert.equal(done(transcript(said, hooks([], [], ['Go on']))), false);
+    assert.equal(done(transcript(said, hooks(['Go on'], [], []))), false);
+    assert.equal(done(transcript(said, hooks(['Broken hook'], [0], []))), true);
+    assert.equal(done(transcript(said, hooks([], [], []))), true);
+    assert.equal(done(transcript(said, hooks(['Go on'], [], []), ended)), true, 'Claude Code stops after 8 times');
+    assert.equal(done(transcript(said, hooks(['Go on'], [], []), said)), true, 'that was the time before');
+  });
+
   test(`${name}: listen plays every sound once, after the answer`, options, () => {
     assert.deepEqual(play('listen', { command_args: 'glass' }), {});
     assert.deepEqual(Object.keys(play('task.acknowledge', { prompt: '/listen glass' })), ['task.acknowledge']);
@@ -115,6 +146,20 @@ for (const [name, program, args] of players) {
     assert.deepEqual(Object.keys(play('task.complete')), ['task.complete']);
   });
 }
+
+test('Linux: if a player fails, the next one plays, just as loud', { skip: process.platform !== 'linux' && 'only on Linux' }, async () => {
+  const bin = path.join(base, 'bin');
+  const log = path.join(base, 'players.txt');
+  mkdirSync(bin);
+  for (const [name, status] of [['afplay', 127], ['paplay', 1], ['pw-play', 0], ['aplay', 0]]) {
+    writeFileSync(path.join(bin, name), `#!/bin/sh\necho "${name} $*" >> "${log}"\nexit ${status}\n`, { mode: 0o755 });
+  }
+  spawnSync('sh', [`${root}hooks/play.sh`, 'task.complete'], { env: { PATH: `${bin}:${process.env.PATH}` } });
+  for (let i = 0; i < 50 && !(existsSync(log) && readFileSync(log, 'utf8').includes('pw-play')); i++) await sleep(100);
+  await sleep(200);
+  const calls = readFileSync(log, 'utf8').trim().split('\n').map((line) => line.replace(/ \S*\/task-complete-\d\.wav$/, ' FILE'));
+  assert.deepEqual(calls, ['afplay -v 0.6 FILE', 'paplay --volume 55275 FILE', 'pw-play --volume 0.6 FILE']); // 0.6 = (55275 / 65536)³
+});
 
 test('every hook starts both players with the same event', () => {
   for (const [event, [{ hooks: [hook] }]] of Object.entries(hooks)) {
@@ -155,11 +200,11 @@ after(() => {
   server.closeAllConnections?.();
 });
 
-async function claude(prompt, { from = audible, options = {}, expected = [] } = {}) {
+async function claude(prompt, { from = audible, options = {}, hooks, expected = [] } = {}) {
   const folder = newFolder();
   const config = path.join(folder, '..', `config-${path.basename(folder)}`);
   mkdirSync(config);
-  writeFileSync(path.join(config, 'settings.json'), JSON.stringify({ pluginConfigs: { 'calm-agent-sounds@inline': { options } } }));
+  writeFileSync(path.join(config, 'settings.json'), JSON.stringify({ hooks, pluginConfigs: { 'calm-agent-sounds@inline': { options } } }));
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE|CALM|ANTHROPIC)/i.test(k)));
   Object.assign(env, {
     HOME: base,
@@ -179,7 +224,8 @@ async function claude(prompt, { from = audible, options = {}, expected = [] } = 
   await new Promise((ok) => p.on('close', ok));
   for (let i = 0; i < 200 && !expected.every((event) => existsSync(path.join(folder, event))); i++) await sleep(100);
   await sleep(WINDOWS ? 3000 : 300); // whatever should not be there would arrive by now
-  return { out: out.trim(), sounds: read(folder) };
+  const log = readdirSync(config, { recursive: true }).find((file) => /projects.*\.jsonl$/.test(file));
+  return { out: out.trim(), sounds: read(folder), transcript: log && readFileSync(path.join(config, log), 'utf8').trim().split('\n') };
 }
 
 // `claude -p` is a script, and scripts stay silent. This copy plays anyway, and Claude Code waits for
@@ -206,6 +252,17 @@ test('/calm-agent-sounds:listen plays every sound', real, async () => {
   const r = await claude('/calm-agent-sounds:listen glass', { expected: ['demo', 'session.end'] });
   assert.deepEqual(r.sounds.demo, DEMO.map((sound) => `0.60 calm-glass/${sound}`), r.out);
   assert.deepEqual(Object.keys(r.sounds), ['demo', 'session.end', 'session.start', 'task.acknowledge']);
+});
+
+test('Claude Code still notes in the transcript what Stop hooks said', real, async () => {
+  const hook = path.join(base, 'go-on-once.mjs');
+  writeFileSync(hook, "import fs from 'node:fs'; if (!fs.existsSync('went-on')) { fs.writeFileSync('went-on', ''); console.log('{\"decision\":\"block\",\"reason\":\"Go on\"}'); }");
+  const r = await claude('Hello', { from: plugin, hooks: { Stop: [{ hooks: [{ type: 'command', command: `node "${hook}"` }] }] } });
+  const first = r.transcript.findIndex((line) => line.includes('"subtype":"stop_hook_summary"'));
+  assert.ok(first > 0, r.out);
+  const { play } = players.find((player) => player.here);
+  assert.deepEqual(play('task.complete', transcript(...r.transcript.slice(0, first + 1))), {});
+  assert.deepEqual(Object.keys(play('task.complete', transcript(...r.transcript))), ['task.complete']);
 });
 
 test('the plugin is silent in a script', real, async () => {
